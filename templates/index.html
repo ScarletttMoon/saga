@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Saga — Life Quest Manager</title>
+    <link rel="stylesheet" href="/static/css/styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="branding">
+        <div class="logo">⚔️</div>
+        <div class="titles">
+          <h1>Saga</h1>
+          <p class="tagline">Start your saga, do what makes the best story.</p>
+        </div>
+      </div>
+      <nav class="nav">
+        <button data-route="#main" class="nav-btn">Cockpit</button>
+        <button data-route="#lab" class="nav-btn">The Lab 🧪</button>
+        <button data-route="#chest" class="nav-btn">Treasure Chest 🎁</button>
+      </nav>
+    </header>
+
+    <main id="app">
+      <!-- Cockpit View -->
+      <section id="view-main" class="view active">
+        <div class="hint">Press 'C' to Capture a New Idea</div>
+        <div class="board">
+          <div class="column">
+            <h2>📋 To Do</h2>
+            <div id="todo-list" class="list"></div>
+          </div>
+          <div class="column">
+            <h2>⚙️ In Progress</h2>
+            <div id="inprogress-list" class="list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Lab View -->
+      <section id="view-lab" class="view">
+        <h2>The Lab 🧪</h2>
+        <div id="lab-list" class="list lab-list"></div>
+      </section>
+
+      <!-- Treasure Chest View -->
+      <section id="view-chest" class="view">
+        <h2>Treasure Chest 🎁</h2>
+        <div id="chest-list" class="list chest-list"></div>
+      </section>
+    </main>
+
+    <!-- Creation Modal -->
+    <div id="creation-modal" class="modal hidden" aria-hidden="true">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div>Capture Idea</div>
+          <button id="modal-close" class="icon-btn" aria-label="Close">✕</button>
+        </div>
+        <form id="creation-form">
+          <label>
+            <div class="label">Name</div>
+            <input id="name-input" type="text" placeholder="Name your Quest or Reward" autocomplete="off" required />
+          </label>
+
+          <div class="inline-group">
+            <div class="label">Type</div>
+            <div class="segmented">
+              <label><input type="radio" name="type" value="Quest 💎" checked /><span>Quest 💎</span></label>
+              <label><input type="radio" name="type" value="Reward 🎁" /><span>Reward 🎁</span></label>
+            </div>
+          </div>
+
+          <div class="inline-group">
+            <div class="label">Initial Destination</div>
+            <div class="segmented" id="destination-group">
+              <label><input type="radio" name="destination" value="lab" checked /><span>Send to The Lab 🧪</span></label>
+              <label><input type="radio" name="destination" value="todo" /><span>Send to Quest Board 📋</span></label>
+              <label><input type="radio" name="destination" value="chest" /><span>Send to Treasure Chest 🎁</span></label>
+            </div>
+          </div>
+
+          <div class="modal-footer">
+            <div class="hint">Cmd/Ctrl + Enter to submit</div>
+            <button type="submit" class="primary">Capture</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+    <div id="celebration" class="celebration hidden"></div>
+
+    <script src="/static/js/app.js"></script>
+  </body>
+</html>
